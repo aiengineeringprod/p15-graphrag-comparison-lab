@@ -10,9 +10,10 @@ import Compare from "./Compare";
 import type { CompareRequestBody } from "./Compare";
 import Knowledge from "./Knowledge";
 import Quiz from "./Quiz";
+import BookLink from "./BookLink";
 import type { ApiOperation, BenchmarkReport, CompareResult, DatasetView, IngestResponse, Session } from "./types";
 
-const KNOWLEDGE_PAGES = ["About this Project", "Code Explained", "Tools & Frameworks", "Term Glossary", "API Explorer"];
+const KNOWLEDGE_PAGES = ["About this Project", "From the Book", "Code Explained", "Tools & Frameworks", "Term Glossary", "API Explorer"];
 const WORKSPACE_PAGES = ["Compare Lab", "Benchmark Report"];
 const WRITER_ROLES = ["contributor"];
 
@@ -248,6 +249,7 @@ export default function App() {
             <p><b>503</b> DATABASE_UNAVAILABLE / DEPENDENCY_UNAVAILABLE</p></article></div>
         </section>}
 
+        {page === "From the Book" && <BookLink />}
         {page === "Check My Understanding" && <Quiz />}
         <footer><span>P15 / GraphRAG Comparison Lab</span><span>Fixture model by default. Not an Azure OpenAI benchmark. No production certification.</span></footer>
       </main>
