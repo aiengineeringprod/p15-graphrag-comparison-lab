@@ -1,6 +1,21 @@
 # Verification
 
-## Current fixture container release (2026-12-06)
+## Current committed-checkout reproduction (2026-12-06)
+
+The [fresh committed clone](../../../quality/clean-checkout-checks/20261206T090117Z-ded252/p15/results.json)
+passed **67 backend, 13 frontend and 2 browser tests**, with zero skips, matching
+source fingerprints, clean post-run status and removed checkout/owned resources.
+The initial attempt failed the fingerprint gate: an ignored native-wheel
+`backend/build/lib` cache had been included in the old working-tree fingerprint
+but was absent from Git. Only that generated build directory was removed.
+Digest rules, tracked source, local `.env` and databases were not changed.
+The [cache-free fixture rerun](../../../quality/ci-checks/20261206T085933Z/results.json)
+passed all seven gates before the committed-clone retry; its matching release
+replaced the cached fingerprint while the other 49 releases remained matching.
+The failed attempt remains in the original batch report.
+This is not hosted Actions, remote-fetch, cold-cache or live Azure evidence.
+
+## Earlier fixture container release (2026-12-06)
 
 [Source-matched report](../../../quality/ci-checks/p15-browser-release/results.json):
 **67 backend / 13 frontend / 2 browser tests passed, zero skipped**.
