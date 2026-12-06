@@ -1,5 +1,29 @@
 # Verification
 
+## Current fixture container release (2026-12-06)
+
+[Source-matched report](../../../quality/ci-checks/p15-browser-release/results.json):
+**67 backend / 13 frontend / 2 browser tests passed, zero skipped**.
+Compose configuration, runtime/test image builds, readiness, OpenAPI/Swagger,
+browser scenarios and cleanup passed. Four fresh screenshots are persisted in
+`docs/screenshots/` and linked from the README.
+
+The browser exercises corpus ingestion, three-way comparison, benchmark results
+and seven-answer quiz grading. A component regression covers the repaired
+Knowledge Base icon mapping. CI exports a learning-lab contributor credential.
+
+Repeat from this project:
+
+```bash
+python3 .github/scripts/compose_ci.py --project-id p15 --browser
+```
+
+This was an isolated working-tree fixture run, not hosted Actions, a clean-checkout
+release, live Azure verification or independent acceptance. Existing databases
+were untouched; the temporary stack and volumes were removed.
+
+## Historical native verification
+
 Environment for this run: macOS workspace. Native PostgreSQL 18 with pgvector 0.8.7 on `127.0.0.1:55439`
 (test database `p15_test`, dev database `p15`). Python 3.14 virtualenv, Node 26, Vite 7, Vitest 5, Playwright Chromium.
 

@@ -13,7 +13,14 @@ import Quiz from "./Quiz";
 import BookLink from "./BookLink";
 import type { ApiOperation, BenchmarkReport, CompareResult, DatasetView, IngestResponse, Session } from "./types";
 
-const KNOWLEDGE_PAGES = ["About this Project", "From the Book", "Code Explained", "Tools & Frameworks", "Term Glossary", "API Explorer"];
+const KNOWLEDGE_PAGES: { label: string; icon: LucideIcon }[] = [
+  { label: "About this Project", icon: FileText },
+  { label: "From the Book", icon: BookOpen },
+  { label: "Code Explained", icon: Code2 },
+  { label: "Tools & Frameworks", icon: Layers },
+  { label: "Term Glossary", icon: BookOpen },
+  { label: "API Explorer", icon: Braces },
+];
 const WORKSPACE_PAGES = ["Compare Lab", "Benchmark Report"];
 const WRITER_ROLES = ["contributor"];
 
@@ -185,7 +192,6 @@ export default function App() {
     aria-current={page === label ? "page" : undefined} onClick={() => setPage(label)}>
     <Icon size={17} /><span>{label}</span>{page === label && <span className="nav-indicator" />}</button>;
   const workspaceIcons: LucideIcon[] = [GitFork, BarChart3];
-  const knowledgeIcons: LucideIcon[] = [FileText, Code2, Layers, BookOpen, Braces];
 
   return <div className="app-shell">
     <aside className="sidebar">
@@ -195,7 +201,7 @@ export default function App() {
         <span className="nav-label">WORKSPACE</span>
         {WORKSPACE_PAGES.map((label, index) => nav(label, workspaceIcons[index]))}
         <span className="nav-label knowledge-label"><BookOpen size={13} /> KNOWLEDGE BASE</span>
-        {KNOWLEDGE_PAGES.map((label, index) => nav(label, knowledgeIcons[index], true))}
+        {KNOWLEDGE_PAGES.map(({ label, icon }) => nav(label, icon, true))}
       </nav>
       <div className="sidebar-bottom">
         {nav("Check My Understanding", CircleHelp)}
@@ -226,7 +232,7 @@ export default function App() {
 
         {session && page === "Benchmark Report" && <Benchmark report={benchmark} busy={busy} writer={writer} onRun={runBenchmark} />}
 
-        {KNOWLEDGE_PAGES.includes(page) && page !== "API Explorer" && <Knowledge page={page} module={module}
+        {KNOWLEDGE_PAGES.some(({ label }) => label === page) && page !== "API Explorer" && <Knowledge page={page} module={module}
           setModule={setModule} source={source} reducedMotion={reducedMotion} />}
 
         {page === "API Explorer" && <section className="fade-in">

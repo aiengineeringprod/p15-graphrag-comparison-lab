@@ -10,7 +10,8 @@ curl -s http://127.0.0.1:8215/health/ready
 open http://127.0.0.1:5215    # paste P15_API_KEY on the connect screen
 ```
 
-> **Status:** Docker was unresponsive in the verification workspace, so this Compose path was written but **not run**.
+> The original build ran natively while Docker was unavailable. Current fixture Compose/browser
+> evidence is recorded in [verification](docs/verification.md).
 > The same system was verified natively (API, PostgreSQL with pgvector, UI, tests). See `docs/verification.md`.
 
 Then, in the UI: **Load benchmark corpus**, pick a question, **Run comparison**. The three strategies run side by side,
@@ -143,12 +144,12 @@ The [Compose CI workflow](.github/workflows/compose-ci.yml) runs on pull request
 pushes to `main`/`master`, and manual dispatch. It builds images, executes backend
 and frontend tests, starts a fresh fixture stack, and checks readiness, OpenAPI
 and Swagger through the UI proxy.
-Browser scenarios are not part of this project's baseline CI gate.
+This project also runs Playwright scenarios; install frontend dependencies and Chromium before running locally.
 
 Run the same checks from this project directory:
 
 ```bash
-python3 .github/scripts/compose_ci.py --project-id p15
+python3 .github/scripts/compose_ci.py --project-id p15 --browser
 ```
 
 CI generates temporary credentials from `.env.example`; it does not read or
